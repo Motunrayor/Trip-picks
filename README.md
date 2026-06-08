@@ -2,6 +2,10 @@
 
 Trip Picks is a full-stack travel planning app for browsing recommended Lagos activities, saving favorites, and creating or editing simple day plans.
 
+## Screenshot
+
+![Trip Picks activity list](frontend/src/assets/trip-picks.png)
+
 ## Stack
 
 - Frontend: React, TypeScript, Vite, React Router, Context API, Axios, Tailwind CSS
