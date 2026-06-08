@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Activity {
+  id              String         @id
+  title           String
+  category        String
+  area            String
+  durationMinutes Int
+  priceLevel      Int
+  rating          Float
+  imageUrl        String
+  description     String
+  tags            String[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  planActivities  PlanActivity[]
+}
+
+model Plan {
+  id             String         @id @default(cuid())
+  name           String
+  date           DateTime
+  notes          String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  planActivities PlanActivity[]
+}
+
+model PlanActivity {
+  planId     String
+  activityId String
+  createdAt  DateTime @default(now())
+  activity   Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  plan       Plan     @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  @@id([planId, activityId])
+  @@index([activityId])
+}

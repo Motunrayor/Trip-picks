@@ -1,0 +1,20 @@
+{
+  "name": "trip-picks",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace backend\" \"npm run dev --workspace frontend\"",
+    "build": "npm run build --workspace backend && npm run build --workspace frontend",
+    "lint": "npm run lint --workspace backend && npm run lint --workspace frontend",
+    "migrate": "npm run migrate --workspace backend",
+    "prisma:generate": "npm run prisma --workspace backend -- generate",
+    "seed": "npm run seed --workspace backend",
+    "test": "npm run test --workspace backend && npm run test --workspace frontend"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
